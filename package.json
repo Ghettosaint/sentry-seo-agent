@@ -1,0 +1,21 @@
+{
+  "name": "sentry-seo-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An SEO audit agent run with two models, traced with Sentry Agent Tracing.",
+  "scripts": {
+    "audit": "node --env-file-if-exists=.env --import ./instrument.js src/cli.js audit",
+    "compare": "node --env-file-if-exists=.env --import ./instrument.js src/cli.js compare",
+    "tools": "node src/try-tools.js",
+    "smoke": "node src/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@sentry/node": "^11.27.0",
+    "cheerio": "^1.2.0"
+  }
+}
